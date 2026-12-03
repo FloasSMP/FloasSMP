@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a24">
+  <meta name="description" content="Portal oficial de formulários do Floas SMP.">
+  <meta property="og:title" content="Floas SMP">
+  <meta property="og:description" content="Portal oficial de formulários do Floas SMP.">
+  <meta property="og:type" content="website">
+  <title>꒰ა ❀ Floas SMP ❀ ໒꒱</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #070a24;
+      --ink: #0d1140;
+      --blue: #70c9ff;
+      --ice: #c9ecff;
+      --violet: #b98cff;
+      --gold: #f3c892;
+      --text: #f2efff;
+      --muted: #bdbae6;
+      --line: rgba(150, 150, 255, .26);
+      --pixel: "Silkscreen", "Courier New", monospace;
+      --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font-family: var(--body);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(96, 72, 220, .30), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 100%, rgba(40, 110, 255, .16), transparent 70%),
+        linear-gradient(180deg, #070a24, #0e0f3a 60%, #070a24);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    img { image-rendering: pixelated; }
+
+    /* ---------- Abertura ---------- */
+    .intro { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 42%, #17165f, #070a24 72%); }
+    .intro.leaving { opacity: 0; pointer-events: none; transition: opacity .9s ease .6s; }
+    html:not(.js) .intro { display: none; }
+    .js body:not(.ready) { overflow: hidden; }
+    #fall { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .intro-inner { position: relative; text-align: center; padding: 20px; animation: logoIn 1.4s cubic-bezier(.2,.8,.2,1) .3s backwards; transition: transform 1s cubic-bezier(.6,0,.3,1), opacity .8s ease .15s, filter 1s ease; }
+    .leaving .intro-inner { transform: scale(2.4); opacity: 0; filter: blur(12px) brightness(2.2); }
+    .intro-title {
+      margin: 0 0 34px; font-family: var(--pixel); font-weight: 700; line-height: 1.3; letter-spacing: .02em;
+      font-size: clamp(2.2rem, 11vw, 4.4rem);
+      background: linear-gradient(180deg, #fff 10%, var(--ice) 45%, var(--blue) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 4px 0 #2a2f9e) drop-shadow(0 0 28px rgba(112,170,255,.6));
+    }
+    .enter {
+      font-family: var(--pixel); font-weight: 700; font-size: 1.05rem; color: #0a0d33; cursor: pointer;
+      padding: 14px 34px; border: 0; background: linear-gradient(180deg, #fff, var(--ice));
+      box-shadow: 0 4px 0 #3a4fd0, 0 0 0 3px var(--blue), 0 0 34px rgba(112,170,255,.6);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .enter:hover { transform: translateY(-2px); }
+    .enter:active { transform: translateY(3px); box-shadow: 0 1px 0 #3a4fd0, 0 0 0 3px var(--blue); }
+    .enter:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+    .intro-tip { margin: 20px 0 0; color: var(--muted); font-size: .85rem; animation: blink 2s ease-in-out infinite; }
+    .flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle, #fff, #a8dcff 28%, transparent 68%); }
+    .leaving .flash { animation: flash 1.1s ease-out forwards; }
+    @keyframes logoIn { from { opacity: 0; transform: translateY(20px) scale(.93); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 50% { opacity: .4; } }
+    @keyframes flash { 0% { opacity: 0; } 30% { opacity: .9; } 100% { opacity: 0; } }
+
+    /* Entrada da página: uma sequência única depois da abertura */
+    .js .rv { opacity: 0; }
+    .js .ready .rv { animation: rise .9s cubic-bezier(.2,.8,.2,1) var(--d, 0s) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Página ---------- */
+    .wrap { position: relative; z-index: 1; width: min(820px, calc(100% - 28px)); margin: 0 auto; padding: 82px 0 40px; }
+
+    .banner {
+      display: block; width: 100%; height: clamp(84px, 17vw, 150px); object-fit: cover; object-position: center;
+      border-radius: 20px; border: 2px solid var(--line);
+      box-shadow: 0 14px 40px rgba(20, 12, 100, .45), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .hero { text-align: center; margin-bottom: 26px; }
+    .logo-frame {
+      position: relative; width: clamp(120px, 28vw, 156px); aspect-ratio: 1; margin: -52px auto 0;
+      border-radius: 26px; border: 3px solid rgba(201,236,255,.6); overflow: hidden;
+      box-shadow: 0 0 0 5px rgba(7,10,36,.9), 0 0 0 7px rgba(112,201,255,.25), 0 0 46px rgba(112,150,255,.5);
+      animation: bob 5s ease-in-out infinite;
+    }
+    .logo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @keyframes bob { 50% { transform: translateY(-7px); } }
+
+    h1 {
+      margin: 22px 0 8px; font-family: var(--pixel); font-weight: 700; line-height: 1.3;
+      font-size: clamp(1.7rem, 7.4vw, 3rem); letter-spacing: .02em;
+      background: linear-gradient(180deg, #fff 10%, var(--ice) 45%, var(--blue) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 3px 0 #2a2f9e) drop-shadow(0 0 22px rgba(112,170,255,.5));
+    }
+    .deco { display: block; margin-top: 2px; font-family: var(--body); font-size: clamp(1rem, 4vw, 1.3rem); color: var(--violet); letter-spacing: .3em; text-shadow: 0 0 14px rgba(185,140,255,.7); }
+    .subtitle { margin: 0; color: var(--muted); font-size: 1rem; }
+
+    .panel {
+      padding: clamp(20px, 5vw, 34px); border-radius: 22px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(20,24,78,.78), rgba(11,14,52,.86));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .panel-head { text-align: center; margin-bottom: 22px; }
+    .panel-head h2 { margin: 0 0 8px; font-size: clamp(1.25rem, 4.5vw, 1.6rem); font-weight: 800; }
+    .panel-head p { margin: 0 auto; max-width: 46ch; color: var(--muted); line-height: 1.65; }
+
+    .forms { display: grid; gap: 14px; }
+    .card {
+      --accent: 112, 201, 255;
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+      color: var(--text); text-decoration: none; border-radius: 16px;
+      background: linear-gradient(115deg, rgba(44,52,124,.75), rgba(31,25,88,.9));
+      border: 1px solid var(--line);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent), .30), transparent 70%);
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: rgba(var(--accent), .85); box-shadow: 0 10px 30px rgba(var(--accent), .2); outline: none; }
+    .card:hover::before, .card:focus-visible::before { opacity: 1; }
+    .card:focus-visible { box-shadow: 0 0 0 3px rgba(var(--accent), .5); }
+    .card.player { --accent: 189, 140, 255; }
+    .card.staff { --accent: 243, 200, 146; }
+    .card.closed { --accent: 150, 150, 200; }
+    .card.closed .icon { filter: grayscale(.6); }
+
+    .icon {
+      flex: none; display: grid; place-items: center; width: 54px; height: 54px; font-size: 1.6rem;
+      background: rgba(var(--accent), .14); border: 2px solid rgba(var(--accent), .7);
+      border-radius: 6px; box-shadow: 3px 3px 0 rgba(var(--accent), .35);
+    }
+    .info { flex: 1; min-width: 0; }
+    .info strong { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 1.1rem; font-weight: 800; }
+    .info small { display: block; margin-top: 3px; color: var(--muted); font-size: .92rem; }
+    .chip { font-family: var(--pixel); font-size: .68rem; font-weight: 400; padding: 3px 7px; border-radius: 4px; color: #ffd9d9; background: rgba(255,110,130,.18); border: 1px solid rgba(255,130,150,.5); }
+    .go { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: rgb(var(--accent)); border: 1.5px solid rgba(var(--accent), .5); font-size: 1.15rem; transition: transform .25s ease, background .25s ease; }
+    .card:hover .go, .card:focus-visible .go { transform: translate(2px, -2px); background: rgba(var(--accent), .18); }
+
+    footer { margin-top: 24px; text-align: center; color: #a9a7d4; font-size: .85rem; }
+    footer span { color: var(--violet); }
+
+    /* ---------- Topo, menu e música ---------- */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+      background: rgba(7,10,36,.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ice); text-decoration: none; font-family: var(--pixel); font-weight: 700; font-size: 1rem; }
+    .brand img { width: 30px; height: 30px; border-radius: 6px; border: 1.5px solid rgba(201,236,255,.5); }
+    .burger, .music {
+      width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; cursor: pointer; font-size: 1.25rem; line-height: 1;
+      color: var(--ice); background: rgba(20,24,78,.75); border: 2px solid var(--blue); border-radius: 6px; box-shadow: 3px 3px 0 rgba(112,201,255,.3);
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    .burger:hover, .music:hover { background: rgba(60,80,190,.6); }
+    .burger:focus-visible, .music:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .music[aria-pressed="true"] { box-shadow: 3px 3px 0 rgba(112,201,255,.3), 0 0 18px rgba(112,201,255,.55); }
+    .burger i { display: block; width: 22px; height: 3px; background: var(--ice); transition: transform .25s ease, opacity .2s ease; }
+    .burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .scrim { position: fixed; inset: 0; z-index: 8; background: rgba(3,4,20,.6); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease; }
+    .scrim.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 9; width: min(290px, 82vw); padding: 84px 16px 24px; overflow-y: auto;
+      background: linear-gradient(180deg, rgba(16,18,70,.98), rgba(8,10,40,.98)); border-right: 2px solid var(--line);
+      transform: translateX(-105%); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .drawer.open { transform: none; }
+    .drawer a { display: block; padding: 13px 14px; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 800; }
+    .drawer a:hover, .drawer a:focus-visible { background: rgba(112,201,255,.14); outline: none; }
+    .drawer .sub { margin: 0 0 8px 14px; padding-left: 10px; border-left: 2px solid var(--line); }
+    .drawer .sub a { padding: 9px 12px; font-weight: 700; font-size: .95rem; color: var(--muted); }
+    .panel { scroll-margin-top: 80px; }
+
+    /* ---------- Regras ---------- */
+    .rules { --acc: 112, 201, 255; margin-top: 26px; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    .tab {
+      font: 800 .98rem var(--body); color: var(--muted); cursor: pointer; padding: 10px 18px; border-radius: 999px;
+      background: rgba(40,46,120,.45); border: 1.5px solid var(--line); transition: all .2s ease;
+    }
+    .tab:hover { color: var(--text); }
+    .tab[aria-selected="true"] { color: #fff; border-color: rgb(var(--acc)); background: rgba(var(--acc), .18); box-shadow: 0 0 18px rgba(var(--acc), .3); }
+    .tab:focus-visible { outline: 3px solid rgba(var(--acc), .7); outline-offset: 2px; }
+    .rules-intro { margin: 0 auto 10px; max-width: 54ch; text-align: center; color: var(--muted); line-height: 1.65; }
+    .rule { display: flex; gap: 14px; padding: 16px 2px; border-top: 1px solid var(--line); }
+    .rule:first-child, .rules-intro + .rule { border-top: 0; }
+    .num {
+      flex: none; display: grid; place-items: center; width: 44px; height: 44px; font-family: var(--pixel); font-weight: 700; font-size: .95rem; color: #fff;
+      background: rgba(var(--acc), .14); border: 2px solid rgba(var(--acc), .7); border-radius: 6px; box-shadow: 3px 3px 0 rgba(var(--acc), .3);
+    }
+    .rule h3 { margin: 2px 0 5px; font-size: 1.05rem; font-weight: 800; }
+    .rule p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .rule a { color: var(--blue); text-underline-offset: 3px; }
+    .rule-list.in { animation: fade .4s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 480px) {
+      .card { padding: 14px; gap: 12px; }
+      .icon { width: 46px; height: 46px; font-size: 1.35rem; }
+      .go { width: 30px; height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .intro-tip, .logo-frame { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <div class="intro" id="intro" aria-label="Abertura do Floas SMP">
+    <canvas id="fall" aria-hidden="true"></canvas>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <p class="intro-title">Floas SMP<span class="deco">꒰ა ❀ ໒꒱</span></p>
+      <button class="enter" id="enter" type="button">Entrar</button>
+      <p class="intro-tip">Há música de fundo. Podes desligá-la no topo.</p>
+    </div>
+  </div>
+
+  <header class="topbar rv" style="--d:.1s">
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+    <a class="brand" href="#"><img src="logo.webp" alt="">Floas SMP</a>
+    <button class="music" id="music" type="button" aria-label="Ligar música" aria-pressed="false">🔇</button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+  <nav class="drawer" id="drawer" aria-label="Menu principal" inert>
+    <a href="#formularios">📜 Formulários</a>
+    <a href="#regras">📖 Regras</a>
+    <div class="sub">
+      <a href="#regras" data-tab="discord">💬 Discord</a>
+      <a href="#regras" data-tab="minecraft">⛏️ Minecraft</a>
+      <a href="#regras" data-tab="roleplay">🎭 Roleplay</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <img class="banner rv" style="--d:0s" src="banner.webp" alt="Paisagem noturna do universo Floas SMP">
+      <div class="rv" style="--d:.25s"><div class="logo-frame"><img src="logo.webp" alt="Floas SMP"></div></div>
+      <h1 class="rv" style="--d:.5s">Floas SMP<span class="deco">꒰ა ❀ ໒꒱</span></h1>
+      <p class="subtitle rv" style="--d:.65s">Portal oficial de formulários</p>
+    </section>
+
+    <section class="panel rv" id="formularios" style="--d:.8s" aria-labelledby="welcome">
+      <div class="panel-head">
+        <h2 id="welcome">Bem-vindo ao Floas SMP!</h2>
+        <p>Escolhe o formulário que procuras. Cada botão abre diretamente o respetivo Google Forms.</p>
+      </div>
+      <nav class="forms" aria-label="Formulários do Floas SMP">
+        <!-- Este link termina em /closedform, ou seja, o Google já o mostra como fechado.
+             Se o reabrires, troca o link por .../viewform e apaga a classe "closed" e o <span class="chip">. -->
+        <a class="card closed" href="https://docs.google.com/forms/d/e/1FAIpQLScXhgn81HD-piTSWyxj5z41NUMYsNVVRlxxF3PzwlhnlM3Ejg/closedform" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true">🌸</span>
+          <span class="info"><strong>Floas SMP Criança <span class="chip">Fechado</span></strong><small>Formulário para criança</small></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="card player" href="https://docs.google.com/forms/d/e/1FAIpQLSdMBpsClMMg4HAueOHIspk9KqwjeMT0h0rMs9iueYJBNZ03aA/viewform?usp=send_form" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true">⚔️</span>
+          <span class="info"><strong>Floas SMP Player</strong><small>Formulário para jogadores</small></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="card staff" href="https://docs.google.com/forms/d/e/1FAIpQLSdxRvfs5WlAlhT0Sk6XGKThJ2xeSEftoDOna4cto5rscXg19A/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true">🛡️</span>
+          <span class="info"><strong>Floas SMP Staff</strong><small>Candidatura para a equipa Staff</small></span>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </section>
+
+    <section class="panel rules rv" id="regras" style="--d:.95s" aria-labelledby="rules-title">
+      <div class="panel-head">
+        <h2 id="rules-title">Regras do Floas SMP</h2>
+        <p>Escolhe uma categoria para ler as regras.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Categorias de regras"></div>
+      <div class="rule-list" id="rule-list" role="tabpanel"></div>
+    </section>
+
+    <footer class="rv" style="--d:1.1s"><span>꒰ა ❀ Floas SMP ❀ ໒꒱</span> · Feito para a comunidade</footer>
+  </main>
+
+  <script>
+  (function () {
+    var body = document.body, intro = document.getElementById('intro');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Abertura: estrelas cadentes a cair; ao clicar, aceleram e a página aparece */
+    var fcv = document.getElementById('fall'), fg = fcv.getContext('2d');
+    var fw, fh, drops = [], warp = 0, leaving = false, fraf, fcol = ['#ffffff', '#a8dcff', '#d9b8ff'];
+    function fsize() {
+      var d = Math.min(devicePixelRatio || 1, 2);
+      fw = innerWidth; fh = innerHeight; fcv.width = fw * d; fcv.height = fh * d; fg.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function spawn(anywhere) {
+      var sp = 4 + Math.random() * 6;
+      drops.push({ x: Math.random() * (fw + fh * .6), y: anywhere ? Math.random() * fh : -20, vx: -sp * .55, vy: sp,
+        s: Math.random() < .2 ? 4 : 3, c: fcol[Math.floor(Math.random() * 3)] });
+    }
+    function fdraw() {
+      fg.clearRect(0, 0, fw, fh);
+      if (leaving) warp = Math.min(1, warp + .025);
+      if (drops.length < 90 && Math.random() < .1 + warp * .7) spawn(false);
+      var mult = 1 + warp * 3.5, trail = Math.round(12 + warp * 14);
+      for (var i = drops.length - 1; i >= 0; i--) {
+        var d = drops[i], n = Math.hypot(d.vx, d.vy), ux = d.vx / n, uy = d.vy / n;
+        d.x += d.vx * mult; d.y += d.vy * mult;
+        for (var k = 0; k < trail; k++) {
+          fg.globalAlpha = (1 - k / trail) * .9; fg.fillStyle = k ? d.c : '#fff';
+          fg.fillRect(Math.round(d.x - ux * k * 6), Math.round(d.y - uy * k * 6), d.s, d.s);
+        }
+        if (d.y > fh + 40 || d.x < -60) drops.splice(i, 1);
+      }
+      fg.globalAlpha = 1; fraf = requestAnimationFrame(fdraw);
+    }
+    fsize(); addEventListener('resize', fsize);
+    if (!reduce) { for (var q = 0; q < 12; q++) spawn(true); fraf = requestAnimationFrame(fdraw); }
+
+    function enter() {
+      if (leaving) return; leaving = true;
+      var t = reduce ? 0 : 1;
+      intro.classList.add('leaving');
+      musicOn();
+      setTimeout(function () { body.classList.add('ready'); }, 700 * t);
+      setTimeout(function () { intro.style.display = 'none'; cancelAnimationFrame(fraf); }, 1800 * t + 50);
+    }
+    intro.addEventListener('click', enter);
+    document.getElementById('enter').focus({ preventScroll: true });
+
+    /* Música: usa musica.mp3 se existir; senão toca um ambiente sintetizado */
+    var music = { on: false, el: null, syn: null, mode: '' }, mbtn = document.getElementById('music');
+    function mui() {
+      mbtn.textContent = music.on ? '🔊' : '🔇'; mbtn.setAttribute('aria-pressed', music.on);
+      mbtn.setAttribute('aria-label', music.on ? 'Desligar música' : 'Ligar música');
+    }
+    function makeSynth() {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      var ctx = new AC(), out = ctx.createGain(), bus = ctx.createGain(), dl = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+      var timers = [], step = 0, run = false;
+      out.gain.value = 0; out.connect(ctx.destination); bus.connect(out);
+      dl.delayTime.value = .45; fb.gain.value = .5; lp.type = 'lowpass'; lp.frequency.value = 1600;
+      bus.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(out);
+      var chords = [[174.61, 220, 261.63, 329.63], [220, 261.63, 329.63, 392], [261.63, 329.63, 392, 493.88], [196, 246.94, 293.66, 329.63]];
+      var bells = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+      function tone(f, type, t, a, d, v) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 12;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.linearRampToValueAtTime(0, t + a + d);
+        o.connect(g); g.connect(bus); o.start(t); o.stop(t + a + d + .1);
+      }
+      function chord() {
+        if (!run) return; var t = ctx.currentTime + .05, c = chords[step++ % 4];
+        c.forEach(function (f) { tone(f, 'triangle', t, 3, 5.5, .05); }); tone(c[0] / 2, 'sine', t, 2, 6, .08);
+        timers.push(setTimeout(chord, 8000));
+      }
+      function bell() {
+        if (!run) return; tone(bells[Math.floor(Math.random() * bells.length)], 'sine', ctx.currentTime + .02, .02, 3, .05);
+        timers.push(setTimeout(bell, 1400 + Math.random() * 2600));
+      }
+      return {
+        start: function () { run = true; ctx.resume(); out.gain.setTargetAtTime(.5, ctx.currentTime, 1.5); chord(); bell(); },
+        stop: function () { run = false; timers.forEach(clearTimeout); timers = []; out.gain.setTargetAtTime(0, ctx.currentTime, .3); setTimeout(function () { if (!run) ctx.suspend(); }, 1500); }
+      };
+    }
+    function useSynth() {
+      if (!music.on || music.mode === 'synth') return;
+      music.mode = 'synth'; if (music.el) music.el.pause();
+      if (!music.syn) music.syn = makeSynth();
+      if (music.syn) music.syn.start();
+    }
+    function musicOn() {
+      music.on = true; mui();
+      if (music.mode === 'synth') { if (music.syn) music.syn.start(); return; }
+      if (!music.el) { music.el = new Audio('musica.mp3'); music.el.loop = true; music.el.volume = .45; music.el.addEventListener('error', useSynth); }
+      var pr = music.el.play(); if (pr && pr.catch) pr.catch(useSynth);
+    }
+    function musicOff() {
+      music.on = false; mui();
+      if (music.el) music.el.pause(); if (music.syn) music.syn.stop();
+    }
+    mbtn.addEventListener('click', function () { music.on ? musicOff() : musicOn(); });
+
+    /* Menu (3 barras) */
+    var burger = document.getElementById('burger'), drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+    function menu(open) {
+      drawer.classList.toggle('open', open); scrim.classList.toggle('open', open); drawer.inert = !open;
+      burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+    burger.addEventListener('click', function () { menu(!drawer.classList.contains('open')); });
+    scrim.addEventListener('click', function () { menu(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+    drawer.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      menu(false); if (a.dataset.tab) showTab(a.dataset.tab);
+    });
+
+    /* Regras */
+    var DATA = [
+      { id: 'discord', icon: '💬', name: 'Discord', acc: '112,201,255', intro: '', rules: [
+        ["Respeito acima de tudo", "Todos os membros devem tratar uns aos outros com educação e respeito. Ofensas, preconceito, discriminação, assédio, ameaças ou qualquer comportamento tóxico não serão tolerados."],
+        ["Sem spam ou flood", "Evite enviar mensagens repetidas, excesso de emojis, figurinhas, menções ou qualquer conteúdo que atrapalhe a organização dos canais."],
+        ["Utilize os canais corretamente", "Cada canal possui uma finalidade específica. Leia suas descrições e mantenha as conversas nos lugares adequados."],
+        ["Divulgação somente com autorização", "Não divulgue outros servidores, comunidades, redes sociais, produtos ou projetos sem a autorização da administração."],
+        ["Conteúdo inadequado", "É proibido compartilhar conteúdos explícitos, discriminatórios, ofensivos ou que violem as Diretrizes da Comunidade do Discord."],
+        ["Respeite a privacidade", "Não compartilhe informações pessoais suas ou de terceiros sem consentimento. Isso também inclui conversas privadas, fotografias e dados pessoais."],
+        ["Não provoque conflitos", "Evite discussões desnecessárias, provocações, perseguições ou atitudes feitas com a intenção de gerar conflitos entre os membros."],
+        ["Respeite a equipe", "Moderadores e administradores são responsáveis pela organização da comunidade. Caso discorde de alguma decisão, procure os meios adequados para conversar com a equipe."],
+        ["Não peça cargos ou vantagens", "Evite pressionar a equipe por cargos, permissões, itens ou benefícios especiais."],
+        ["Proibido se passar por outras pessoas", "Não utilize identidades falsas ou tente se passar por outros jogadores, membros da equipe ou qualquer outra pessoa."],
+        ["Utilize o chat de voz adequadamente", "Evite gritos, microfones com ruídos excessivos, reprodução de músicas sem autorização ou qualquer comportamento que atrapalhe os demais."],
+        ["Denúncias devem ser feitas corretamente", "Caso presencie alguma infração, procure a equipe pelos canais de suporte. Sempre que possível, apresente provas e evite expor situações em canais públicos."]
+      ] },
+      { id: 'minecraft', icon: '⛏️', name: 'Minecraft', acc: '243,200,146', intro: 'Para manter o mundo organizado e garantir uma boa experiência para todos, algumas regras devem ser respeitadas dentro do jogo.', rules: [
+        ["Respeito entre jogadores", "Todos devem respeitar os demais durante a experiência dentro do jogo. Provocações, perseguições e atitudes tóxicas não serão toleradas."],
+        ["Proibido utilizar hacks ou cheats", "É proibido utilizar recursos externos que proporcionem vantagens injustas, como X-Ray, Fly, Auto Clicker, Kill Aura e semelhantes."],
+        ["Nada de griefing ou roubos", "É proibido destruir construções, retirar itens de baús, modificar bases ou prejudicar o progresso de outro jogador sem autorização."],
+        ["PvP", "Combates entre jogadores devem respeitar as regras e os limites estabelecidos pelo servidor, evitando situações que prejudiquem a experiência dos demais."],
+        ["Preserve o mundo", "Evite destruir desnecessariamente o ambiente, deixar construções inacabadas que prejudiquem a região ou danificar áreas compartilhadas."],
+        ["Não abuse de bugs ou exploits", "Caso encontre algum erro, bug ou falha que possa ser explorada para obter vantagens, informe a equipe. Abusar dessas falhas ou duplicar itens poderá resultar em punição."],
+        ["Construções inadequadas", "Não construa estruturas ofensivas, discriminatórias ou impróprias. Também evite construções que prejudiquem o desempenho do servidor."],
+        ["Não prejudique o desempenho do servidor", "Evite mecanismos, farms, máquinas ou sistemas excessivamente pesados que provoquem lag ou comprometam a estabilidade do servidor."],
+        ["Proteja suas construções", "Cada jogador é responsável por cuidar de sua própria base, construções e itens. Utilize os sistemas de proteção disponíveis quando necessário."],
+        ["Não peça itens ou privilégios", "Não pressione a equipe para receber itens, vantagens ou benefícios dentro do jogo. Todos devem seguir as mesmas condições."],
+        ["Inatividade prolongada", "Bases abandonadas por períodos prolongados poderão ser removidas caso seja necessário reorganizar o mundo ou liberar espaço. Sempre que possível, a administração avisará previamente."],
+        ["Utilize os mods corretamente", "É proibido explorar mecânicas, combinações de mods ou funcionalidades com a intenção de obter vantagens indevidas ou prejudicar outros jogadores."]
+      ] },
+      { id: 'roleplay', icon: '🎭', name: 'Roleplay', acc: '189,140,255', intro: 'No Floas SMP, cada jogador interpreta seu personagem e a história é construída em conjunto.', rules: [
+        ["Jogue a cena com os outros", "Dê espaço para os demais participarem. Numa descoberta ou discussão, descreva o que seu personagem faz e espere a vez de quem está na cena."],
+        ["Respeite a lore oficial", "A lore é a história já estabelecida do Floas. Você pode criar o passado do seu personagem, mas não reescrever um acontecimento oficial sem autorização da equipe."],
+        ["Personagem não é jogador (IC e OOC)", "IC é o que acontece dentro da história; OOC é a conversa entre as pessoas que jogam. Uma rivalidade entre personagens não justifica hostilidade no Discord. Uma briga fora do jogo também não justifica retaliação dentro dele."],
+        ["Use só o que seu personagem sabe (metagaming)", "Não use em cena o que você descobriu fora dela. Se uma live revelou quem usava uma máscara, seu personagem ainda precisa encontrar uma pista dentro da história para reconhecer essa pessoa."],
+        ["Narre a tentativa, não a reação do outro (powergaming)", "Descreva sua ação sem impor o resultado nem escolher o que o outro personagem pensa, sente ou faz. “Tento pegar o mapa da sua mão” deixa espaço para resposta. “Pego o mapa e você foge de medo” decide pelos dois. Se combinaram o desfecho antes, respeitem o combinado."],
+        ["Respeite os limites dos jogadores", "Personagens podem discutir ou se trair. Quem joga pode recusar um tema que cause desconforto. Dizer “meu personagem faria isso” não justifica assédio, discriminação ou ameaça pessoal."],
+        ["A história pessoal pertence a quem joga", "Combine antes de criar um vínculo ou fato importante sobre o personagem de outra pessoa. Você pode propor que os dois sejam irmãos; não pode anunciar esse parentesco como parte da lore sem o outro jogador concordar."],
+        ["Mortes e consequências permanentes", "Não declare por conta própria que uma morte no Minecraft encerrou a história de outro personagem. Para uma consequência irreversível, combine com quem interpreta o personagem e siga as regras de vidas aplicáveis à cena. Se não houver orientação clara, ou se for necessária autorização, consulte a equipe antes de narrar o desfecho."],
+        ["Siga a condução dos eventos", "Em missões e eventos oficiais, a equipe conduz o mundo e os resultados da cena. Seu personagem pode investigar uma ruína; espere a narração antes de anunciar o que encontrou nela."],
+        ["Quando alguém pedir uma pausa, pare a cena", "Ao ouvir “pausa” ou “não quero continuar”, interrompa a interação. Conversem fora do personagem para ajustar ou encerrar a cena. Só retomem se todos os envolvidos quiserem."],
+        ["Os poderes do personagem têm limites", "Use habilidades compatíveis com a lore e com o que foi estabelecido para seu personagem. Não invente no meio da cena um poder ou uma imunidade só para escapar de uma consequência."],
+        ["O RP não substitui as regras do servidor", "Uma rivalidade na lore não dá permissão para roubar itens de baús, destruir bases ou ignorar as regras de PvP. Consulte as [regras do Minecraft](https://discord.com/channels/1577093592474722324/1578047178029670450/1578047178029670450). Se houver dúvida ou denúncia, [abra um ticket](https://discord.com/channels/1577093592474722324/1577093593666166988) sem expor ninguém no chat."]
+      ] }
+    ];
+    var tabsEl = document.getElementById('tabs'), listEl = document.getElementById('rule-list'), rulesEl = document.getElementById('regras');
+    function showTab(id) {
+      var t = DATA.filter(function (x) { return x.id === id; })[0] || DATA[0];
+      rulesEl.style.setProperty('--acc', t.acc);
+      tabsEl.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.id === t.id); });
+      listEl.innerHTML = (t.intro ? '<p class="rules-intro">' + t.intro + '</p>' : '') + t.rules.map(function (r, i) {
+        return '<article class="rule"><span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span><div><h3>' + r[0] + '</h3><p>' +
+          r[1].replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>') + '</p></div></article>';
+      }).join('');
+      listEl.classList.remove('in'); void listEl.offsetWidth; listEl.classList.add('in');
+    }
+    tabsEl.innerHTML = DATA.map(function (t) { return '<button class="tab" type="button" role="tab" data-id="' + t.id + '" aria-selected="false">' + t.icon + ' ' + t.name + '</button>'; }).join('');
+    tabsEl.addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) showTab(b.dataset.id); });
+    showTab('discord');
+
+    /* Brilho que segue o rato nos cartões */
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* Céu pixelado: estrelas, pirilampos e estrelas cadentes */
+    var cv = document.getElementById('sky'), g = cv.getContext('2d');
+    var w, h, stars = [], flies = [], shot = null, raf, tints = ['#ffffff', '#a8dcff', '#d9b8ff'];
+    function size() {
+      var d = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
+      stars = []; flies = [];
+      for (var i = 0, n = Math.round(w * h / 9000); i < n; i++) stars.push({
+        x: Math.random() * w, y: Math.random() * h, big: Math.random() < .12,
+        p: Math.random() * 6.3, v: .5 + Math.random() * 1.5, c: tints[i % 3]
+      });
+      for (var j = 0, m = Math.min(22, Math.round(w / 55)); j < m; j++) flies.push({
+        x: Math.random() * w, y: Math.random() * h, a: Math.random() * 6.3, p: Math.random() * 6.3,
+        c: j % 2 ? '#f3c892' : '#70c9ff'
+      });
+      if (reduce) draw(0);
+    }
+    function draw(t) {
+      g.clearRect(0, 0, w, h); g.shadowBlur = 0;
+      stars.forEach(function (s) {
+        g.globalAlpha = .3 + .7 * Math.abs(Math.sin(t / 1000 * s.v + s.p)); g.fillStyle = s.c;
+        var x = Math.round(s.x), y = Math.round(s.y);
+        if (s.big) { g.fillRect(x, y, 3, 3); g.fillRect(x - 2, y + 1, 7, 1); g.fillRect(x + 1, y - 2, 1, 7); }
+        else g.fillRect(x, y, 2, 2);
+      });
+      flies.forEach(function (f) {
+        if (!reduce) {
+          f.a += (Math.random() - .5) * .12; f.x += Math.cos(f.a) * .3; f.y += Math.sin(f.a) * .3 - .04;
+          if (f.x < -10) f.x = w + 10; if (f.x > w + 10) f.x = -10; if (f.y < -10) f.y = h + 10; if (f.y > h + 10) f.y = -10;
+        }
+        g.globalAlpha = .35 + .65 * Math.abs(Math.sin(t / 900 + f.p));
+        g.shadowBlur = 12; g.shadowColor = f.c; g.fillStyle = f.c; g.fillRect(Math.round(f.x), Math.round(f.y), 3, 3);
+      });
+      g.shadowBlur = 0;
+      if (!reduce) {
+        if (!shot && Math.random() < .003) shot = { x: Math.random() * w * .7, y: Math.random() * h * .35, l: 0 };
+        if (shot) {
+          for (var k = 0; k < 10; k++) {
+            g.globalAlpha = (1 - k / 10) * .9; g.fillStyle = k ? '#a8dcff' : '#fff';
+            g.fillRect(Math.round(shot.x - k * 6), Math.round(shot.y - k * 2.6), 3, 3);
+          }
+          shot.x += 9; shot.y += 3.9; if (++shot.l > 70) shot = null;
+        }
+      }
+      g.globalAlpha = 1;
+    }
+    function loop(t) { draw(t); raf = requestAnimationFrame(loop); }
+    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
+    document.addEventListener('visibilitychange', function () {
+      if (reduce) return;
+      if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(loop);
+    });
+    size(); if (!reduce) raf = requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
